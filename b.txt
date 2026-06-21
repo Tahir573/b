@@ -1,0 +1,89 @@
+Src
+App.jsx
+
+
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [votes, setVotes] = useState({
+    option1: 0,
+    option2: 0,
+    option3: 0,
+  });
+
+  const handleVote = (option) => {
+    setVotes({
+      ...votes,
+      [option]: votes[option] + 1,
+    });
+  };
+
+  return (
+    <div className="App">
+      <h1>Voting Application</h1>
+
+      <div className="vote-box">
+        <div className="row">
+          <span>Option 1:</span>
+          <button onClick={() => handleVote("option1")}>BJP</button>
+          <span>{votes.option1}</span>
+        </div>
+
+        <div className="row">
+          <span>Option 2:</span>
+          <button onClick={() => handleVote("option2")}>Congress</button>
+          <span>{votes.option2}</span>
+        </div>
+
+        <div className="row">
+          <span>Option 3:</span>
+          <button onClick={() => handleVote("option3")}>JDS</button>
+          <span>{votes.option3}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+
+App.css
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.App {
+  background-color: #1f2937;
+  min-height: 100vh;
+  color: white;
+  text-align: center;
+  padding-top: 80px;
+}
+
+.vote-box {
+  width: 450px;
+  margin: auto;
+  background-color: #2d3748;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+}
+
+button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+npx create-react-app voting-app
+Y
+cd voting -app
